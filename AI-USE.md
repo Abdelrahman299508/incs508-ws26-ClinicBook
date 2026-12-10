@@ -36,3 +36,15 @@ Course milestone rule: keep a complete log of AI use, in particular for prototyp
 
 **How it was verified.** The prototype descriptions were compared with the JavaScript implementation. The team must add any other AI interactions not listed here and ensure this log is a complete and accurate record. This entry does not replace disclosure to the instructor about any AI assistance involving SRS work.
 
+## 10 December 2026 — Cursor agent (Grok)
+
+**Team member:** Abdelrahman Hamdy (10005705)
+
+**Asked for.** Implement Milestone 2 from the course brief: evolve the Milestone 1 SRS and prototype on a new branch, add one feature with at least five requirements, remove one existing feature and all of its requirements, tag every changed requirement, and keep the prototype in step with the SRS.
+
+**What was used.** The Milestone 2 brief (the four task screenshots) and the files already on branch `Itr1`: `M1/SRS.md` version 1.1 and `M1/prototype/`. No other course files were searched for.
+
+**What was produced.** Branch `Itr2`. `M2/SRS.md` (version 1.2) removes F4 Own booking information and keeps R10, R11 and R12 with the `[deleted]` tag. R05 and R09 are `[modified]` because they cited those deleted requirements. F6 Recover a lost slot adds R16–R20 with the `[new]` tag. `M2/prototype/` frees a slot when a no-show is recorded, keeps the no-show on the original patient's list, sends a MediDesk release, and lets another patient book the slot under the existing weekly limit. `README.md` was not edited. `M1/` was not edited. Branch `Itr1` was not changed.
+
+**How it was checked.** The requirement lines were checked for the tag format. The prototype was exercised in the browser: mark a no-show, confirm the slot is free, confirm the original patient still sees No-show, and book the recovered slot as another patient.
+
