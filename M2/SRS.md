@@ -1,6 +1,6 @@
 # Software Requirements Specification
 ## for ClinicBook
- 
+
 **Version 1.2 (Milestone 2)**
 Prepared by: Abdallah Mahmoud-16005009, Mahmoud Mohamed Sayed-16008447, Steven Elias-7002846, Aly Sadek-10000486, Abdelrahman Hamdy-10005705
 Organization: University Health Center (UHC) project – Requirements Engineering (INCS508)
@@ -32,6 +32,7 @@ Date revised: 10 December 2026
 | Abdallah Mahmoud-16005009 | 2026-12-10 | Milestone 2 review: R13 mixed a constraint with a behaviour, so it keeps the university-login constraint ([modified] R13) and the "contact IT" message became [new] R21 (FR, F5) | 1.2 |
 | Steven Elias-7002846 | 2026-12-10 | Milestone 2 review: R06 cited R03 for the conflict notice although R03 only covers confirmations and reminders; the citation was removed ([modified] R06) | 1.2 |
 | Aly Sadek-10000486 | 2026-12-10 | Milestone 2 review: R17 repeated the patient-list statement of R09; the repetition was removed (R17 stays [new]) | 1.2 |
+| Mahmoud Mohamed Sayed-16008447 | 2026-12-10 | Milestone 2 review: R19 repeated the one-booker and weekly-limit rules of R07; the repetition was removed (R19 stays [new]) | 1.2 |
 
 ---
 
@@ -320,8 +321,8 @@ When a patient does not attend, the slot must not stay unused. After the no-show
 - *Fit criterion:* the no-show action, the patient's record, the staff record and the MediDesk release contain no reason, diagnosis or clinical-note field. *Source:* medical records are out of scope; BG4.
 - *Typed C because* the case puts medical records outside ClinicBook.
 
-[new] R19 (FR, F6): The system shall treat a recovered slot as a free slot: another patient books it under the same rules as R07, including at most one patient on the slot and at most BR1 appointment in that calendar week, and the system shall send that patient a booking confirmation (R02, R03).
-- *Rationale:* recovery must not create a second way to book. A no-show is not a penalty, so the original patient is not banned from booking again. *Fit criterion:* a patient who already holds an appointment that week is refused with the weekly-limit message and the recovered slot stays free; a patient with no appointment that week can book it and receives a confirmation on their channel within 3 seconds. *Source:* case scope: book appointments; BG2 and BG3.
+[new] R19 (FR, F6): The system shall treat a recovered slot as a free slot that another patient books under the rules of R07, and shall send that patient a booking confirmation (R02, R03).
+- *Rationale:* recovery must not create a second way to book; the one-patient and weekly rules are not repeated here because R07 already states them. A no-show is not a penalty, so the original patient is not banned from booking again. *Fit criterion:* a patient who already holds an appointment that week is refused with the weekly-limit message and the recovered slot stays free; a patient with no appointment that week can book it and receives a confirmation on their channel within 3 seconds. *Source:* case scope: book appointments; BG2 and BG3.
 
 [new] R20 (FR, F6): The system shall send the recovery to MediDesk as a release of that booking, in the same way it sends a cancellation (R06), including queueing the release while MediDesk is unreachable and sending the queue when the connection returns. If MediDesk reports the slot as booked or blocked, the slot shall stay unavailable and the MediDesk record shall prevail.
 - *Fit criterion:* the MediDesk log shows one release for the no-show; with the stub switched off, the release is queued and appears after reconnect; a slot that the stub reports as blocked is not offered for booking after the no-show. *Source:* case constraint: ClinicBook must work with MediDesk.
