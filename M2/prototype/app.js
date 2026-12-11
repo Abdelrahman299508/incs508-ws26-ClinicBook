@@ -1,5 +1,5 @@
 /* ClinicBook prototype (SRS version 1.2, Milestone 2)
-   Active requirements: R01–R09 and R13–R20. F4 (R10–R12) is removed.
+   Active requirements: R01–R09 and R13–R21. F4 (R10–R12) is removed.
    F6 recovers a slot after a no-show. The university account service,
    MediDesk and the notification channels are simulated. No network calls. */
 
@@ -46,7 +46,7 @@ const ROLE_RULES = {
 };
 
 const VIEW_REQS = {
-  signin: ["R13"],
+  signin: ["R13", "R21"],
   slots: ["R04", "R05", "R06", "R07", "R08", "R14", "R19"],
   mine: ["R01", "R03", "R07", "R08", "R09", "R14", "R17"],
   notices: ["R01", "R02", "R03"],
@@ -627,7 +627,7 @@ function reqbar() {
 }
 
 function footer() {
-  return `<p class="footer-note">Educational prototype for Milestone 2. Active requirements are R01–R09 and R13–R20. F4 (R10–R12) is removed. The university account service, MediDesk, and email/in-app delivery are simulated; reminders run only while this page is open. Role checks and privacy limits are enforced in this front-end code only; a real system needs server-side authorization and a shared database.</p>`;
+  return `<p class="footer-note">Educational prototype for Milestone 2. Active requirements are R01–R09 and R13–R21. F4 (R10–R12) is removed. The university account service, MediDesk, and email/in-app delivery are simulated; reminders run only while this page is open. Role checks and privacy limits are enforced in this front-end code only; a real system needs server-side authorization and a shared database.</p>`;
 }
 
 function shell(body, withIdentity) {
