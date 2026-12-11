@@ -12,7 +12,7 @@ The prototype demonstrates the Milestone 2 Software Requirements Specification (
 | F2 | Dashboard of reserved and empty slots | R04, R05, R06 |
 | F3 | Book or cancel a slot | R07, R08, R09 |
 | F4 | Own booking information | Removed. R10, R11, R12 are deleted |
-| F5 | Log in based on role | R13, R14, R15 |
+| F5 | Log in based on role | R13, R14, R15, R21 |
 | F6 | Recover a lost slot | R16, R17, R18, R19, R20 |
 
 This is a demonstration prototype, not a production system. It simulates the university account service, MediDesk and the notification channels. Booking data and the MediDesk stub are stored locally in the browser using `localStorage`; other application state is held in memory.
@@ -162,7 +162,9 @@ The university employee already holds 10:00 on the first day. Use a fresh browse
 
 ### F5 – Log In Based on Role
 
-**R13 – University account login**: sign in with a demonstration account; a wrong email or password shows the rejection message and the "Contact the IT department" panel. ClinicBook never stores the password (the demo password is a constant used by the simulated service).
+**R13 – University account login**: sign in with a demonstration account. ClinicBook never stores the password (the demo password is a constant used by the simulated service).
+
+**R21 – Rejected account**: enter a wrong email or password. The sign-in is refused and the "Contact the IT department" panel is shown.
 
 **R14 – Role-based access**: each role gets its own navigation (patients: Day slots, My bookings, Notifications; reception: Schedule, MediDesk link; clinicians: Schedule). Actions and views are checked against the role table in `app.js`.
 
