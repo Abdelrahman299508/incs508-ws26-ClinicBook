@@ -14,7 +14,7 @@ Date revised: 10 December 2026
 1. Introduction
 2. Overall Description
 3. External Interface Requirements
-4. System Features (F1–F3, F5, F6; F4 removed; R01–R20)
+4. System Features (F1–F3, F5, F6; F4 removed; R01–R21)
 5. Nonfunctional Requirements
 6. Other Requirements
 - Appendix A: Glossary
@@ -29,6 +29,7 @@ Date revised: 10 December 2026
 | Abdallah Mahmoud-16005009, Mahmoud Mohamed Sayed-16008447, Steven Elias-7002846, Aly Sadek-10000486, Abdelrahman Hamdy-10005705 | 2026-11-30 | First complete draft: 5 features, 15 requirements | 1.0 |
 | Same team | 2026-11-30 | Review revision: the 15 requirement slots were reallocated so that MediDesk synchronisation, rescheduling, late cancellation / no-show, university login and role-based access are covered; R05/R12 privacy conflict removed; duplicates removed; template restored | 1.1 |
 | Abdelrahman Hamdy-10005705 | 2026-12-10 | Milestone 2: removed F4 (R10–R12 kept and tagged deleted); folded the data limits those requirements stated into R05; removed the broken R10 reference from R09; added F6 Recover a lost slot (R16–R20). IDs R01–R15 were not reused or renumbered | 1.2 |
+| Abdallah Mahmoud-16005009 | 2026-12-10 | Milestone 2 review: R13 mixed a constraint with a behaviour, so it keeps the university-login constraint ([modified] R13) and the "contact IT" message became [new] R21 (FR, F5) | 1.2 |
 
 ---
 
@@ -93,7 +94,7 @@ flowchart LR
 | F2 – Dashboard of reserved and empty slots | Role-scoped view of booked/free slots, kept current and consistent with MediDesk | BG1 – reduce reception phone-booking time; BG3 – enable booking without calling | R04, R05, R06 |
 | F3 – Book or cancel a slot | Self-service booking, cancellation and changing; weekly limit; late-cancellation and no-show recording | BG1, BG2, BG3 | R07, R08, R09 |
 | F4 – Own booking information | Removed in Milestone 2. Not a separate function in the case scope. Its requirements are tagged deleted | — | R10, R11, R12 (deleted) |
-| F5 – Log in based on role | Login with the university account; access limited by role; automatic log-out | BG3; BG4 – protect patient confidentiality | R13, R14, R15 |
+| F5 – Log in based on role | Login with the university account; access limited by role; automatic log-out | BG3; BG4 – protect patient confidentiality | R13, R14, R15, R21 |
 | F6 – Recover a lost slot | After a no-show is recorded, the slot becomes free for another patient; the no-show record stays; MediDesk is told | BG2 – reduce missed appointments | R16, R17, R18, R19, R20 |
 
 **Coverage of the case scope.** Booking, cancelling and *changing* appointments are covered by R07 and R08; late cancellation and no-shows by R09; giving a missed slot back to another patient by F6; MediDesk by R06 and R20; login with existing university accounts by R13; role-specific visibility and the data each role may see by R05 and R14.
@@ -273,14 +274,14 @@ Users log in with their existing university account; the role supplied by the ac
 |---|---|
 | User starts login | User is handed to the university account service (R13) |
 | Account service confirms the user | Role-specific home screen shown (R14) |
-| Account service rejects or locks the account | Message with "Contact the IT department" (R13) |
+| Account service rejects or locks the account | Message with "Contact the IT department" (R21) |
 | User requests a function or data outside their role | Request refused (R14) |
 | No activity for BR4 | User is logged out (R15) |
 
 #### 4.5.3 Functional Requirements
 
-R13 (C, F5): The system shall authenticate every user only through the university account service and shall take the user's identity and role from it; ClinicBook shall not store passwords. If the service rejects or locks the account, ClinicBook shall show a message telling the user to contact the IT department.
-- *Fit criterion:* a user with a valid university account reaches the home screen of the role the service reports; a user the service rejects does not get in and sees the IT message; the ClinicBook database contains no passwords. *Source:* case constraint: patients use existing university accounts (A6: lock-out and password rules belong to the university service).
+[modified] R13 (C, F5): The system shall authenticate every user only through the university account service and shall take the user's identity and role from it; ClinicBook shall not store passwords.
+- *Why this line changed:* version 1.1 also contained the message to the user, which is behaviour and not a constraint; that part is now R21. *Fit criterion:* a user with a valid university account reaches the home screen of the role the service reports; the ClinicBook database contains no passwords. *Source:* case constraint: patients use existing university accounts (A6: lock-out and password rules belong to the university service).
 - *Typed C* because the case fixes the use of existing university accounts.
 
 R14 (FR, F5): The system shall allow each role only its own functions and data: patients book, change, cancel and view their own data; reception staff view all schedules and mark no-shows; clinicians view their own schedule and mark no-shows on it. Every request shall be checked on the server and refused if the role does not allow it.
@@ -288,6 +289,9 @@ R14 (FR, F5): The system shall allow each role only its own functions and data: 
 
 R15 (NFR, F5): The system shall log a user out after BR4 without activity and shall require a new login.
 - *Rationale:* reception and clinic computers are shared and health data must not stay visible. *Fit criterion:* after BR4 with no input the next action is refused and the login screen is shown; activity within BR4 keeps the session. *Source:* confidentiality goal.
+
+[new] R21 (FR, F5): If the university account service rejects or locks the account, the system shall deny access and shall show a message telling the user to contact the IT department.
+- *Rationale:* split from R13, which mixed a constraint with a behaviour. *Fit criterion:* a user the service rejects does not reach any screen of ClinicBook and sees the message with the IT department. *Source:* case constraint: patients use existing university accounts (A6).
 
 ### 4.6 F6 – Recover a lost slot
 
@@ -395,7 +399,7 @@ Login flow (F5):
 ```mermaid
 flowchart TD
     A[User opens ClinicBook] --> B[Handed to university account service - R13]
-    B -->|rejected / locked| L[Contact IT department message - R13]
+    B -->|rejected / locked| L[Contact IT department message - R21]
     B -->|confirmed + role| H[Role home screen - R14]
     H -->|BR4 without activity| B
 ```
@@ -445,7 +449,7 @@ Our prototype is a front-end demo only. It uses mock accounts, keeps its data in
 | R10 | F4 – Own booking info | FR | BG4 | Deleted in 1.2. Case identifies patient data; confidentiality goal | Removed as its own feature. Own data remains under R14 |
 | R11 | F4 – Own booking info | C | BG4 | Deleted in 1.2. Case constraint: identifiable health-related data | Removed. The same limit is now R05 |
 | R12 | F4 – Own booking info | C | BG4 | Deleted in 1.2. Case constraint: identifiable health-related data | Removed. The same limit is now R05 |
-| R13 | F5 – Login by role | C | BG3, BG4 | Case constraint: patients use existing university accounts | Sign-in via simulated university account service; "Contact IT" message |
+| R13 | F5 – Login by role | C | BG3, BG4 | Modified in 1.2 (message moved to R21). Case constraint: patients use existing university accounts | Sign-in via simulated university account service |
 | R14 | F5 – Login by role | FR | BG4 | Case confidentiality goal; role-specific access | Role-specific navigation and views (front-end checks only) |
 | R15 | F5 – Login by role | NFR | BG4 | Case confidentiality goal | "Simulate idle time" control → automatic log-out |
 | R16 | F6 – Recover a lost slot | FR | BG2 | New in 1.2. Lost slots from missed appointments | Staff "Mark no-show" sets the slot to Free |
@@ -453,3 +457,4 @@ Our prototype is a front-end demo only. It uses mock accounts, keeps its data in
 | R18 | F6 – Recover a lost slot | C | BG4 | New in 1.2. Medical records are out of scope | No reason or diagnosis field on the no-show or the MediDesk release |
 | R19 | F6 – Recover a lost slot | FR | BG2, BG3 | New in 1.2. A recovered slot is booked like any free slot | Another patient books the freed slot; weekly limit and confirmation still apply |
 | R20 | F6 – Recover a lost slot | FR | BG2 | New in 1.2. ClinicBook must work with MediDesk | MediDesk log shows "release"; outage queues it; a blocked slot stays unavailable |
+| R21 | F5 – Login by role | FR | BG3, BG4 | New in 1.2. Split from R13. Case constraint: patients use existing university accounts | Wrong email or password shows the rejection and the "Contact the IT department" panel |
